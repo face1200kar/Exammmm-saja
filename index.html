@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان الفيلر — نور العطاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose-deep:#9c1d4b;
+    --rose:#c2185b;
+    --red:#e0304c;
+    --blush:#ffe6ee;
+    --blush-2:#fff0f5;
+    --plum:#3a0c25;
+    --gold:#d4af37;
+    --ink:#4a1030;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, #ffd3e2 0%, transparent 45%),
+      radial-gradient(circle at 90% 0%, #ffb6c9 0%, transparent 40%),
+      linear-gradient(160deg, #fff5f8 0%, #ffe1ec 45%, #ffc9dc 100%);
+    min-height:100vh;
+    color:var(--ink);
+    padding:0 0 60px 0;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .bg-flower{
+    position:fixed;
+    font-size:60px;
+    opacity:.10;
+    pointer-events:none;
+    z-index:0;
+    filter:blur(0.3px);
+  }
+  .top-band{
+    background:linear-gradient(120deg, var(--rose-deep), var(--rose) 55%, var(--red));
+    padding:44px 20px 90px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .top-band::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.18) 0, transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.12) 0, transparent 40%);
+  }
+  .flower-deco{
+    position:absolute;
+    font-size:28px;
+    opacity:.55;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+  }
+  .eyebrow{
+    font-family:'Cairo', sans-serif;
+    font-weight:600;
+    letter-spacing:.5px;
+    color:#ffe1ec;
+    font-size:14px;
+    text-transform:uppercase;
+    opacity:.9;
+    position:relative;
+  }
+  .org-name{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    color:#fff;
+    font-size:22px;
+    margin:8px 0 2px;
+    position:relative;
+  }
+  .instructor{
+    color:#ffd9e6;
+    font-size:15px;
+    margin-bottom:18px;
+    position:relative;
+  }
+  h1.main-title{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    color:#fff;
+    font-size:clamp(26px,5vw,40px);
+    margin:0 0 8px;
+    text-shadow:0 4px 18px rgba(0,0,0,0.15);
+    position:relative;
+  }
+  .subtitle{
+    color:#ffe6ee;
+    font-size:16px;
+    position:relative;
+  }
+  .wrap{
+    max-width:760px;
+    margin:-55px auto 0;
+    padding:0 18px;
+    position:relative;
+    z-index:2;
+  }
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    box-shadow:0 20px 50px -18px rgba(156,29,75,0.35);
+    padding:28px 24px;
+    margin-bottom:22px;
+    border:1px solid #ffd7e6;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"🌸";
+    position:absolute;
+    bottom:-14px;
+    left:-10px;
+    font-size:56px;
+    opacity:.06;
+    transform:rotate(-15deg);
+  }
+  .reg-card{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .reg-card label{
+    font-weight:700;
+    color:var(--rose-deep);
+    font-size:15px;
+  }
+  .reg-card input{
+    padding:13px 16px;
+    border-radius:12px;
+    border:2px solid #ffd0e0;
+    font-size:16px;
+    font-family:'Tajawal', sans-serif;
+    background:var(--blush-2);
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .reg-card input:focus{
+    border-color:var(--rose);
+    box-shadow:0 0 0 4px rgba(194,24,91,0.12);
+  }
+
+  .progress-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .progress-count{
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    color:var(--rose-deep);
+    font-size:14px;
+  }
+  .timer-badge{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:16px;
+    padding:6px 16px;
+    border-radius:999px;
+    background:var(--blush);
+    color:var(--rose-deep);
+    transition:background .2s, color .2s;
+  }
+  .timer-badge.urgent{
+    background:var(--red);
+    color:#fff;
+  }
+  .progress-bar-track{
+    width:100%;
+    height:6px;
+    border-radius:999px;
+    background:#ffe1ec;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .progress-bar-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--rose-deep),var(--red));
+    border-radius:999px;
+    transition:width .3s;
+  }
+  .start-card{
+    text-align:center;
+  }
+  .start-card p{
+    line-height:1.9;
+    font-size:15px;
+    color:var(--ink);
+    margin-bottom:20px;
+  }
+  .closed-card{
+    text-align:center;
+  }
+  .closed-card h2{
+    font-family:'Cairo',sans-serif;
+    color:var(--rose-deep);
+  }
+
+  .q-block{
+    padding:0;
+  }
+  .q-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--red));
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:14px;
+    margin-inline-end:10px;
+    flex:none;
+  }
+  .q-text{
+    display:flex;
+    align-items:flex-start;
+    font-weight:700;
+    color:var(--plum);
+    font-size:16.5px;
+    line-height:1.6;
+    margin-bottom:14px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding-inline-start:40px;
+  }
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 14px;
+    border-radius:12px;
+    background:var(--blush-2);
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:.15s;
+    font-size:15px;
+  }
+  .opt:hover{background:var(--blush);}
+  .opt input{accent-color:var(--rose);width:17px;height:17px;flex:none;}
+  .opt.selected{
+    border-color:var(--rose);
+    background:#ffe1ec;
+  }
+  .opt span{flex:1;}
+
+  .submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(120deg,var(--rose-deep),var(--red));
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 12px 24px -10px rgba(224,48,76,0.6);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px -10px rgba(224,48,76,0.7);}
+  .submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+  .warn{
+    color:var(--red);
+    font-size:14px;
+    font-weight:700;
+    margin-top:8px;
+    display:none;
+  }
+
+  .result-card{
+    text-align:center;
+    display:none;
+  }
+  .result-score{
+    font-family:'Cairo',sans-serif;
+    font-weight:900;
+    font-size:52px;
+    background:linear-gradient(120deg,var(--rose-deep),var(--red));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin:6px 0;
+  }
+  .result-msg{font-size:16px;color:var(--ink);opacity:.85;}
+
+  .admin-toggle{
+    text-align:center;
+    margin-top:10px;
+    position:relative;
+    z-index:2;
+  }
+  .admin-toggle button{
+    background:none;
+    border:none;
+    color:var(--rose-deep);
+    font-size:13px;
+    text-decoration:underline;
+    cursor:pointer;
+    opacity:.6;
+  }
+  .admin-card{display:none;}
+  .admin-card h2{
+    font-family:'Cairo',sans-serif;
+    color:var(--rose-deep);
+    font-size:20px;
+    margin-top:0;
+  }
+  footer{
+    text-align:center;
+    color:#b05070;
+    font-size:13px;
+    margin-top:10px;
+    opacity:.8;
+    position:relative;
+    z-index:2;
+  }
+</style>
+</head>
+<body>
+
+<span class="bg-flower" style="top:8%; left:4%;">🌷</span>
+<span class="bg-flower" style="top:35%; right:6%;">🌸</span>
+<span class="bg-flower" style="top:65%; left:8%;">🌺</span>
+<span class="bg-flower" style="top:85%; right:10%;">🌷</span>
+
+<div class="top-band">
+  <span class="flower-deco" style="top:14px; left:22px;">🌸</span>
+  <span class="flower-deco" style="top:20px; right:26px;">🌷</span>
+  <span class="flower-deco" style="bottom:18px; left:38px;">🌺</span>
+  <span class="flower-deco" style="bottom:22px; right:40px;">🌸</span>
+  <div class="eyebrow">FILLER CERTIFICATION — الثنية الذقنية</div>
+  <div class="org-name">مؤسسة نور العطاء للتنمية المستدامة</div>
+  <div class="instructor">المدربة سجى عادل</div>
+  <h1 class="main-title">امتحان الفيلر 🌸</h1>
+  <div class="subtitle">علاج الثنية الذقنية (Mental Crease) والطية الذقنية الممتدة</div>
+</div>
+
+<div class="wrap">
+
+  <div class="card closed-card" id="closedCard" style="display:none;">
+    <h2>انتهى وقت التسليم ⏰🌸</h2>
+    <p style="line-height:1.9;font-size:15px;">تم إغلاق استقبال الإجابات. إذا كنتِ تعتقدين أن هذا خطأ، تواصلي مع المشرفة.</p>
+  </div>
+
+  <div class="card reg-card start-card" id="regCard">
+    <label for="fullName">الاسم الكامل</label>
+    <input type="text" id="fullName" placeholder="اكتب اسمك هنا...">
+    <span class="warn" id="nameWarn">من فضلك اكتب اسمك قبل البدء بالإجابة</span>
+    <p style="margin-top:10px;">لكل سؤال 50 ثانية فقط، والانتقال للسؤال التالي تلقائي. لا يمكن الرجوع لسؤال سابق.</p>
+    <button class="submit-btn" id="startBtn">ابدأ الامتحان 🌸</button>
+  </div>
+
+  <div class="card" id="quizCard" style="display:none;">
+    <div class="progress-row">
+      <span class="progress-count" id="progressCount">السؤال 1 من 38</span>
+      <span class="timer-badge" id="timerBadge">⏱️ 50</span>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div id="questionsContainer"></div>
+    <button class="submit-btn" id="nextBtn" disabled>التالي ←</button>
+  </div>
+
+  <div class="card result-card" id="resultCard">
+    <div class="eyebrow" style="color:var(--rose-deep)">النتيجة النهائية</div>
+    <div class="result-score" id="resultScore">0 / 100</div>
+    <div class="result-msg" id="resultMsg"></div>
+  </div>
+
+  <div class="admin-toggle"><button id="adminBtn">أين تظهر النتائج؟ (للمشرفة)</button></div>
+
+  <div class="card admin-card" id="adminCard">
+    <h2>لوحة النتائج</h2>
+    <p style="line-height:1.8;font-size:14.5px;color:var(--ink)">
+      كل نتيجة تصل تلقائيًا إلى بريدك الإلكتروني المسجّل في Formspree (اسم المشترك + الدرجة).
+      تقدرين أيضًا تشوفي كل النتائج مجمعة بلوحة واحدة من خلال الرابط التالي:
+    </p>
+    <a href="https://formspree.io/forms" target="_blank" style="display:inline-block;margin-top:6px;padding:12px 20px;border-radius:12px;background:var(--rose-deep);color:#fff;text-decoration:none;font-weight:700;">فتح لوحة Formspree</a>
+  </div>
+
+  <footer>مؤسسة نور العطاء للتنمية المستدامة · امتحان الفيلر</footer>
+</div>
+
+<script>
+const questions = [
+{q:"١. الثنية الذقنية الشفوية (Mental Crease) هي:", opts:["خط عمودي جانب الفم","خط أفقي فوق الذقن مباشرة","نتوء عظمي بالذقن","طية داخل الفم"], correct:1},
+{q:"٢. من أسباب ظهور الثنية الذقنية:", opts:["زيادة حجم الأنسجة الرخوة","فقدان حجم الأنسجة الرخوة وضمور الجلد","نقص نشاط عضلة Mentalis","زيادة سمك العظم السنخي"], correct:1},
+{q:"٣. الحشوة الموصى بها لعلاج الثنية الذقنية هي:", opts:["Calcium Hydroxyapatite","حمض الهيالورونيك مع ليدوكائين (HA-lidocaine)","Poly-L-lactic acid","Collagen"], correct:1},
+{q:"٤. هدف علاج الثنية الذقنية هو:", opts:["إزالتها بالكامل","تقليلها دون إزالتها بالكامل مع الحفاظ على شكل الذقن","زيادة عمقها لتحسين المظهر","لا يوجد هدف محدد"], correct:1},
+{q:"٥. عمق حقن الحشوة يكون في:", opts:["تحت الجلد مباشرة (سطحي جدًا)","الأدمة المتوسطة إلى العميقة","فوق السمحاق مباشرة","داخل العضلة مباشرة"], correct:1},
+{q:"٦. زاوية إدخال الإبرة عند حقن الحشوة:", opts:["90 درجة عموديًا","30 درجة مع الجلد","0 درجة موازي تمامًا","60 درجة"], correct:1},
+{q:"٧. تقنية الحقن المستخدمة في علاج الثنية الذقنية:", opts:["Fanning","Cross-hatching","Linear threading","Depot"], correct:2},
+{q:"٨. الفرق بين الثنية الذقنية الثابتة (Static) والحركية (Dynamic) هو:", opts:["Static مرتبطة بفقدان الحجم، وDynamic مرتبطة بفرط نشاط عضلة Mentalis","Static مرتبطة بالعضلة، وDynamic بفقدان الحجم","لا يوجد فرق بينهما في العلاج","كلاهما يُعالج بنفس الطريقة دائمًا"], correct:0},
+{q:"٩. في حالة الثنية الذقنية الحركية العميقة الناتجة عن فرط نشاط عضلة Mentalis، الأفضل هو:", opts:["زيادة كمية الفيلر فقط دون غيره","دمج العلاج مع توكسين البوتولينوم (Botulinum toxin)","استخدام Radiesse فقط","تجنب أي علاج"], correct:1},
+{q:"١٠. مدة استمرار التصحيح الظاهر للثنية الذقنية بعد العلاج بالحشوة تكون تقريبًا:", opts:["3-4 أشهر","9 أشهر إلى سنة","سنتين إلى ثلاث سنوات","دائم بدون الحاجة لإعادة العلاج"], correct:1},
+{q:"١١. لماذا تُستخدم تقنية Linear Threading من الجانبي إلى المنتصف تحديدًا، وليس العكس؟", opts:["لا يوجد سبب، الاتجاه عشوائي","لتوزيع الحشوة بشكل متدرج يتبع شكل الثنية الطبيعي ويقلل خطر التكتل مع تغطية كامل امتداد الخط بانسيابية","لأن الجانب دائمًا أكثر أمانًا تشريحيًا من المنتصف بلا علاقة بالتوزيع","لتقليل كمية التخدير المطلوبة فقط"], correct:1},
+{q:"١٢. الطية الذقنية الممتدة تقع:", opts:["فوق الشفة العلوية","تحت زاوية الفم وتمتد باتجاه الذقن","داخل الأنف","خلف الأذن"], correct:1},
+{q:"١٣. السبب الرئيسي لظهور الطية الذقنية الممتدة هو:", opts:["زيادة الحجم في المنطقة","فقدان الحجم في المنطقة","زيادة سماكة العظم","فرط نشاط الغدد الدهنية"], correct:1},
+{q:"١٤. من العوامل المؤثرة في ظهور الطية الذقنية الممتدة:", opts:["فقدان حجم الأنسجة الرخوة وضمور الأدمة","زيادة حجم الأنسجة الرخوة","نقص إفراز الكولاجين فقط دون أي سبب آخر","التهاب الجلد المزمن"], correct:0},
+{q:"١٥. هدف العلاج في الطية الذقنية الممتدة هو:", opts:["تقليل الطية جزئيًا فقط","الإزالة الكاملة للطيات الذقنية الممتدة","لا يوجد هدف علاجي واضح","زيادة عمق الطية لتحسين الملامح"], correct:1},
+{q:"١٦. الحد التشريحي للطية الذقنية الممتدة باتجاه الخارج (Lateral) هو:", opts:["الطية الذقنية","خط الماريونيت","الذقن","زاوية الفم"], correct:1},
+{q:"١٧. تقنية الحقن المستخدمة في هذه المنطقة (الطية الذقنية الممتدة) هي:", opts:["Linear threading","Fanning (المروحة)","Depot فقط","Cross-hatching"], correct:1},
+{q:"١٨. منتج الفيلر الموصى به لعلاج الطية الذقنية الممتدة هو:", opts:["حمض الهيالورونيك فقط دون غيره","CaHA (Radiesse) أو HA بدعم ميكانيكي متوسط","Collagen التقليدي","Poly-L-lactic acid فقط"], correct:1},
+{q:"١٩. مدة استمرار التصحيح الظاهر لعلاج الطية الذقنية الممتدة بـ CaHA-Lidocaine:", opts:["3-6 أشهر","سنة إلى سنة ونصف تقريبًا","5 سنوات","دائم بدون الحاجة لإعادة العلاج"], correct:1},
+{q:"٢٠. لماذا يجب تجنّب وضع الفيلر بشكل سطحي جدًا في منطقة الطية الذقنية الممتدة؟", opts:["لأنه يقلل من مدة تأثير الفيلر","لأن منتجات الفيلر التي توفر دعمًا ميكانيكيًا أكبر (مثل CaHA) قد تظهر على شكل نتوءات واضحة إذا وُضعت سطحيًا","لأنه يسبب حساسية جلدية دائمًا","لا يوجد سبب طبي محدد"], correct:1},
+];
+
+const letters = ["أ","ب","ج","د"];
+const QUESTION_SECONDS = 50;
+// موعد إغلاق التسليم: آخر دقيقة من اليوم الحالي بتوقيت العراق (UTC+3)
+const now0 = new Date();
+const DEADLINE = new Date(Date.UTC(now0.getUTCFullYear(), now0.getUTCMonth(), now0.getUTCDate(), 20, 59, 0));
+
+let currentIndex = 0;
+let selectedAnswers = new Array(questions.length).fill(null);
+let timerInterval = null;
+let secondsLeft = QUESTION_SECONDS;
+let userName = "";
+let deadlineWatcher = null;
+
+document.getElementById('progressCount').textContent = `السؤال 1 من ${questions.length}`;
+
+function isPastDeadline(){
+  return false; // تم تعطيل إغلاق التسليم بوقت محدد
+}
+
+function showClosed(){
+  clearInterval(timerInterval);
+  clearInterval(deadlineWatcher);
+  document.getElementById('regCard').style.display = 'none';
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('closedCard').style.display = 'block';
+}
+
+if(isPastDeadline()){
+  showClosed();
+}
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  if(isPastDeadline()){ showClosed(); return; }
+  const nameInput = document.getElementById('fullName');
+  const name = nameInput.value.trim();
+  const nameWarn = document.getElementById('nameWarn');
+  if(!name){
+    nameWarn.style.display = 'block';
+    return;
+  }
+  nameWarn.style.display = 'none';
+  userName = name;
+
+  document.getElementById('regCard').style.display = 'none';
+  document.getElementById('quizCard').style.display = 'block';
+
+  deadlineWatcher = setInterval(() => {
+    if(isPastDeadline()){
+      showClosed();
+    }
+  }, 1000);
+
+  currentIndex = 0;
+  renderQuestion();
+});
+
+function renderQuestion(){
+  if(isPastDeadline()){ showClosed(); return; }
+
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = "";
+  const item = questions[currentIndex];
+
+  document.getElementById('progressCount').textContent = `السؤال ${currentIndex+1} من ${questions.length}`;
+  document.getElementById('progressFill').style.width = ((currentIndex)/questions.length*100) + "%";
+
+  const block = document.createElement('div');
+  block.className = "q-block";
+  const qDiv = document.createElement('div');
+  qDiv.className = "q-text";
+  qDiv.innerHTML = `<span class="q-num">${currentIndex+1}</span><span>${item.q}</span>`;
+  block.appendChild(qDiv);
+
+  const optsDiv = document.createElement('div');
+  optsDiv.className = "options";
+  item.opts.forEach((optText, oIdx) => {
+    const label = document.createElement('label');
+    label.className = "opt";
+    label.innerHTML = `<input type="radio" name="currentQ" value="${oIdx}"><span>${letters[oIdx]}) ${optText}</span>`;
+    label.addEventListener('click', () => {
+      optsDiv.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      label.classList.add('selected');
+      selectedAnswers[currentIndex] = oIdx;
+      document.getElementById('nextBtn').disabled = false;
+    });
+    optsDiv.appendChild(label);
+  });
+  block.appendChild(optsDiv);
+  container.appendChild(block);
+
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = (currentIndex === questions.length - 1) ? "تسليم الإجابات ✓" : "التالي ←";
+
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  secondsLeft = QUESTION_SECONDS;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if(secondsLeft <= 0){
+      clearInterval(timerInterval);
+      goNext();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const badge = document.getElementById('timerBadge');
+  badge.textContent = "⏱️ " + secondsLeft;
+  badge.classList.toggle('urgent', secondsLeft <= 10);
+}
+
+function goNext(){
+  if(isPastDeadline()){ showClosed(); return; }
+  clearInterval(timerInterval);
+  if(currentIndex < questions.length - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    submitExam();
+  }
+}
+
+document.getElementById('nextBtn').addEventListener('click', goNext);
+
+async function submitExam(){
+  clearInterval(timerInterval);
+  clearInterval(deadlineWatcher);
+
+  if(isPastDeadline()){ showClosed(); return; }
+
+  let score = 0;
+  questions.forEach((item, idx) => {
+    if(selectedAnswers[idx] === item.correct) score++;
+  });
+  const finalScore = Math.round((score / questions.length) * 100);
+
+  document.getElementById('quizCard').style.display = 'none';
+
+  const record = {
+    name: userName,
+    score: finalScore,
+    correct_answers: score,
+    total_questions: questions.length,
+    timestamp: new Date().toLocaleString('ar-EG')
+  };
+
+  try{
+    await fetch("https://formspree.io/f/xojgybov", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(record)
+    });
+  }catch(e){
+    console.error("Submission error", e);
+  }
+
+  const resultCard = document.getElementById('resultCard');
+  resultCard.style.display = 'block';
+  document.getElementById('resultScore').textContent = finalScore + " / 100";
+  let msg = "";
+  if(finalScore >= 85) msg = "أداء ممتاز! إتقان واضح لتشريح ومواد الفيلر 🌸";
+  else if(finalScore >= 65) msg = "أداء جيد جدًا، راجعي الفروقات بين Radiesse وHA مرة أخرى.";
+  else msg = "ننصح بمراجعة خصائص المواد ومناطق الاستخدام قبل الجزء التالي.";
+  document.getElementById('resultMsg').textContent = msg + " — شكرًا لك، " + userName;
+  resultCard.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('adminBtn').addEventListener('click', () => {
+  const card = document.getElementById('adminCard');
+  card.style.display = card.style.display === 'none' ? 'block' : 'none';
+  if(card.style.display === 'block'){
+    card.scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+
+</body>
+</html>
